@@ -1,0 +1,511 @@
+{
+  "started_at": "2026-11-26T22:41:46",
+  "finished_at": "2026-11-26T22:42:05",
+  "duration_s": 19.79,
+  "gateway": "http://127.0.0.1:50148",
+  "mock": "http://127.0.0.1:50147",
+  "summary": {
+    "passed": 15,
+    "failed": 0,
+    "total": 15
+  },
+  "checks": [
+    {
+      "name": "health_ready",
+      "description": "健康检查与就绪检查",
+      "status": "PASS",
+      "duration_ms": 6.1,
+      "evidence": {
+        "healthz": {
+          "status": "ok"
+        },
+        "readyz": {
+          "status": "ready",
+          "models": 4,
+          "adapters": [
+            "anthropic_messages",
+            "openai_responses"
+          ],
+          "database": "<repo>\\data\\test-gateway.db"
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "models_routing",
+      "description": "两个模型按 model 字段路由到不同协议",
+      "status": "PASS",
+      "duration_ms": 2.3,
+      "evidence": {
+        "models": {
+          "deepseek-v4-pro": {
+            "adapter": "openai_responses",
+            "protocol": "OpenAI Responses API",
+            "rate_limit": {
+              "requests_per_minute": 120,
+              "burst": 20
+            }
+          },
+          "deepseek-flash": {
+            "adapter": "anthropic_messages",
+            "protocol": "Anthropic Messages API",
+            "rate_limit": {
+              "requests_per_minute": 120,
+              "burst": 20
+            }
+          },
+          "probe-retry": {
+            "adapter": "openai_responses",
+            "protocol": "OpenAI Responses API",
+            "rate_limit": {
+              "requests_per_minute": 600,
+              "burst": 100
+            }
+          },
+          "probe-ratelimit": {
+            "adapter": "openai_responses",
+            "protocol": "OpenAI Responses API",
+            "rate_limit": {
+              "requests_per_minute": 2,
+              "burst": 2
+            }
+          }
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "upstream_models",
+      "description": "真实上游可用且包含目标模型",
+      "status": "PASS",
+      "duration_ms": 689.6,
+      "evidence": {
+        "upstream_model_ids": [
+          "deepseek-flash",
+          "deepseek-v4-pro"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "non_stream_responses",
+      "description": "OpenAI Responses 协议非流式调用",
+      "status": "PASS",
+      "duration_ms": 1298.7,
+      "evidence": {
+        "request_id": "req_9e6f6c1aa4526569ecc0911c",
+        "model": "deepseek-v4-pro",
+        "adapter": "openai_responses",
+        "output_text": "PRO-OK",
+        "usage": {
+          "input_tokens": 11,
+          "output_tokens": 16,
+          "total_tokens": 27,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "reasoning_tokens": 12,
+          "visible_output_tokens": 4
+        },
+        "latency_ms": 1293.78,
+        "attempts": 1
+      },
+      "error": null
+    },
+    {
+      "name": "non_stream_messages",
+      "description": "Anthropic Messages 协议非流式调用",
+      "status": "PASS",
+      "duration_ms": 577.0,
+      "evidence": {
+        "request_id": "req_35a591efc5240f7131e40685",
+        "model": "deepseek-flash",
+        "adapter": "anthropic_messages",
+        "output_text": "FLASH-OK",
+        "usage": {
+          "input_tokens": 12,
+          "output_tokens": 4,
+          "total_tokens": 16,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "reasoning_tokens": 0,
+          "visible_output_tokens": 4
+        },
+        "latency_ms": 573.56,
+        "attempts": 1
+      },
+      "error": null
+    },
+    {
+      "name": "stream_responses",
+      "description": "Responses 协议 SSE 流式 + 首 Token 延迟",
+      "status": "PASS",
+      "duration_ms": 1141.1,
+      "evidence": {
+        "request_id": "req_3afcb3547e554b0e5a9c3cf5",
+        "model": "deepseek-v4-pro",
+        "event_count": 26,
+        "delta_count": 7,
+        "reasoning_event_count": 17,
+        "streamed_text": "1, 2, 3",
+        "usage": {
+          "input_tokens": 20,
+          "output_tokens": 25,
+          "total_tokens": 45,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "reasoning_tokens": 17,
+          "visible_output_tokens": 8
+        },
+        "ttft_ms": 660.13,
+        "latency_ms": 1137.42,
+        "first_events": [
+          {
+            "event": "meta",
+            "data": {
+              "request_id": "req_3afcb3547e554b0e5a9c3cf5",
+              "model": "deepseek-v4-pro",
+              "adapter": "openai_responses",
+              "protocol": "OpenAI Responses API",
+              "upstream_model": "deepseek-v4-pro",
+              "stream": true,
+              "template": null
+            }
+          },
+          {
+            "event": "reasoning",
+            "data": {
+              "text": "We"
+            }
+          },
+          {
+            "event": "reasoning",
+            "data": {
+              "text": " need"
+            }
+          },
+          {
+            "event": "reasoning",
+            "data": {
+              "text": " answer"
+            }
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "stream_messages",
+      "description": "Messages 协议 SSE 流式 + 首 Token 延迟",
+      "status": "PASS",
+      "duration_ms": 709.4,
+      "evidence": {
+        "request_id": "req_28c76cb2ccfbc81040d0dd8e",
+        "model": "deepseek-flash",
+        "event_count": 9,
+        "delta_count": 7,
+        "reasoning_event_count": 0,
+        "streamed_text": "1, 2, 3",
+        "usage": {
+          "input_tokens": 20,
+          "output_tokens": 7,
+          "total_tokens": 27,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "reasoning_tokens": 0,
+          "visible_output_tokens": 7
+        },
+        "ttft_ms": 592.45,
+        "latency_ms": 705.09,
+        "first_events": [
+          {
+            "event": "meta",
+            "data": {
+              "request_id": "req_28c76cb2ccfbc81040d0dd8e",
+              "model": "deepseek-flash",
+              "adapter": "anthropic_messages",
+              "protocol": "Anthropic Messages API",
+              "upstream_model": "deepseek-flash",
+              "stream": true,
+              "template": null
+            }
+          },
+          {
+            "event": "delta",
+            "data": {
+              "text": "1"
+            }
+          },
+          {
+            "event": "delta",
+            "data": {
+              "text": ","
+            }
+          },
+          {
+            "event": "delta",
+            "data": {
+              "text": " "
+            }
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "structured_responses",
+      "description": "Responses 协议 json_schema 结构化输出",
+      "status": "PASS",
+      "duration_ms": 2143.4,
+      "evidence": {
+        "request_id": "req_82d462a7bc3b1eb0cf9efafc",
+        "model": "deepseek-v4-pro",
+        "adapter": "openai_responses",
+        "structured_output": {
+          "city": "Hangzhou",
+          "temp_c": 18.5,
+          "conditions": "partly cloudy"
+        },
+        "content_is_json": true,
+        "usage": {
+          "input_tokens": 89,
+          "output_tokens": 51,
+          "total_tokens": 140,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "reasoning_tokens": 25,
+          "visible_output_tokens": 26
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "structured_messages",
+      "description": "Messages 协议强制 tool_use 结构化输出",
+      "status": "PASS",
+      "duration_ms": 757.8,
+      "evidence": {
+        "request_id": "req_bd94013ce017319e1f1b00d1",
+        "model": "deepseek-flash",
+        "adapter": "anthropic_messages",
+        "structured_output": {
+          "city": "Hangzhou",
+          "temp_c": 23.5,
+          "conditions": "Partly cloudy"
+        },
+        "content_is_json": true,
+        "usage": {
+          "input_tokens": 333,
+          "output_tokens": 72,
+          "total_tokens": 405,
+          "cached_input_tokens": 128,
+          "cache_write_input_tokens": 0,
+          "cache_read_input_tokens": 128,
+          "reasoning_tokens": 0,
+          "visible_output_tokens": 72
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "templates",
+      "description": "模板创建、不可变版本、变量替换、版本引用",
+      "status": "PASS",
+      "duration_ms": 1022.7,
+      "evidence": {
+        "template": "verify_brief_224146",
+        "versions": [
+          1,
+          2
+        ],
+        "preview_v1": "Reply with exactly: TPL-V1-preview",
+        "chat_v1_output": "TPL-V1-alpha",
+        "chat_latest_output": "TPL-V2-beta",
+        "v1_checksum": "86f791e1ae53",
+        "v2_checksum": "57bd38d5d3b7",
+        "duplicate_create": "TEMPLATE_CONFLICT",
+        "missing_variable": "TEMPLATE_VARIABLE_MISSING",
+        "bad_version": "TEMPLATE_VERSION_NOT_FOUND",
+        "request_ids": {
+          "v1": "req_b5c49fc0e83dfb046dc7a902",
+          "latest": "req_c590ab20571898a405fbb3ab"
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "error_mapping",
+      "description": "统一错误码：未知模型 / 非法 Schema",
+      "status": "PASS",
+      "duration_ms": 6.8,
+      "evidence": {
+        "unknown_model": {
+          "status": 404,
+          "code": "MODEL_NOT_FOUND",
+          "request_id": "req_2efb4fa95381b855ee87c557"
+        },
+        "invalid_schema": {
+          "status": 400,
+          "code": "INVALID_REQUEST"
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "retry_backoff",
+      "description": "指数退避重试两次后成功",
+      "status": "PASS",
+      "duration_ms": 2410.3,
+      "evidence": {
+        "request_id": "req_a8be5ddf32e8ed7d4bf2845b",
+        "attempts": 3,
+        "retry_delays_ms": [
+          190.9,
+          341.0
+        ],
+        "elapsed_ms": 532.7,
+        "mock_requests": 3,
+        "mock_failures_served": 2,
+        "observability_attempts": 3
+      },
+      "error": null
+    },
+    {
+      "name": "retry_exhaustion",
+      "description": "重试次数上限 3 次后返回统一错误",
+      "status": "PASS",
+      "duration_ms": 2285.6,
+      "evidence": {
+        "status": 502,
+        "error_code": "UPSTREAM_ERROR",
+        "attempts": 3,
+        "retry_trace": [
+          {
+            "attempt": 1,
+            "delay_ms": 199.1,
+            "error_code": "UPSTREAM_ERROR",
+            "http_status": 503
+          },
+          {
+            "attempt": 2,
+            "delay_ms": 334.2,
+            "error_code": "UPSTREAM_ERROR",
+            "http_status": 503
+          }
+        ],
+        "mock_requests": 3
+      },
+      "error": null
+    },
+    {
+      "name": "rate_limit",
+      "description": "按模型独立限流，超限 429",
+      "status": "PASS",
+      "duration_ms": 1087.4,
+      "evidence": {
+        "first_two": [
+          200,
+          200
+        ],
+        "third": 429,
+        "error_code": "RATE_LIMITED",
+        "retry_after": "30",
+        "rate_limit_limit": "2",
+        "rate_limit_remaining": "0",
+        "isolated_model_call": 200,
+        "isolated_output": "ISOLATED",
+        "summary_rate_limited": 1
+      },
+      "error": null
+    },
+    {
+      "name": "observability",
+      "description": "Token 分类统计 / 延迟 / 首 Token / 重试轨迹",
+      "status": "PASS",
+      "duration_ms": 15.1,
+      "evidence": {
+        "checked_calls": 12,
+        "stream_ttft_ms": [
+          660.127,
+          592.449
+        ],
+        "template_recorded": {
+          "name": "verify_brief_224146",
+          "version": 2
+        },
+        "totals": {
+          "calls": 16,
+          "success": 12,
+          "errors": 4,
+          "cancelled": 0,
+          "rate_limited": 1,
+          "input_tokens": 558,
+          "output_tokens": 210,
+          "total_tokens": 768,
+          "cached_input_tokens": 128,
+          "cache_write_input_tokens": 0,
+          "cache_read_input_tokens": 128,
+          "reasoning_tokens": 54,
+          "visible_output_tokens": 156,
+          "avg_latency_ms": 574.49,
+          "p95_latency_ms": 2135.57,
+          "avg_ttft_ms": 626.29,
+          "p95_ttft_ms": 660.13,
+          "total_retries": 4
+        },
+        "by_model": {
+          "deepseek-flash": {
+            "calls": 7,
+            "total_tokens": 496,
+            "avg_latency_ms": 506.28,
+            "p95_latency_ms": 751.88,
+            "avg_ttft_ms": 592.45,
+            "total_retries": 0,
+            "rate_limited": 0
+          },
+          "deepseek-v4-pro": {
+            "calls": 3,
+            "total_tokens": 212,
+            "avg_latency_ms": 1522.26,
+            "p95_latency_ms": 2135.57,
+            "avg_ttft_ms": 660.13,
+            "total_retries": 0,
+            "rate_limited": 0
+          },
+          "no-such-model": {
+            "calls": 1,
+            "total_tokens": 0,
+            "avg_latency_ms": 0.02,
+            "p95_latency_ms": 0.02,
+            "avg_ttft_ms": null,
+            "total_retries": 0,
+            "rate_limited": 0
+          },
+          "probe-ratelimit": {
+            "calls": 3,
+            "total_tokens": 40,
+            "avg_latency_ms": 1.71,
+            "p95_latency_ms": 2.71,
+            "avg_ttft_ms": null,
+            "total_retries": 0,
+            "rate_limited": 1
+          },
+          "probe-retry": {
+            "calls": 2,
+            "total_tokens": 20,
+            "avg_latency_ms": 537.95,
+            "p95_latency_ms": 548.32,
+            "avg_ttft_ms": null,
+            "total_retries": 4,
+            "rate_limited": 0
+          }
+        }
+      },
+      "error": null
+    }
+  ]
+}

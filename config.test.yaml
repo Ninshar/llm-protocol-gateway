@@ -1,0 +1,76 @@
+# ============================================================================
+# 验证脚本专用配置（scripts/verify.py 会注入 MOCK_BASE_URL）
+# - 两个真实模型走真实 DeepSeek API
+# - probe-retry / probe-ratelimit 指向本地 mock 上游，用于可重复地验证
+#   指数退避重试与按模型限流，不消耗真实额度
+# ============================================================================
+
+server:
+  host: 127.0.0.1
+  port: 8010
+
+storage:
+  db_path: data/test-gateway.db
+  log_path: data/test-gateway.log
+
+http:
+  connect_timeout_s: 10
+  read_timeout_s: 120
+  write_timeout_s: 30
+
+retry:
+  max_attempts: 3
+  base_delay_s: 0.15
+  max_delay_s: 2.0
+  jitter_s: 0.05
+
+models:
+  deepseek-v4-pro:
+    adapter: openai_responses
+    base_url: https://api.deepseek.com
+    path: /responses
+    upstream_model: deepseek-v4-pro
+    api_key_env: DEEPSEEK_API_KEY
+    rate_limit:
+      requests_per_minute: 120
+      burst: 20
+    defaults:
+      max_tokens: 2048
+      reasoning_effort: low
+
+  deepseek-flash:
+    adapter: anthropic_messages
+    base_url: https://api.deepseek.com/anthropic
+    path: /v1/messages
+    upstream_model: deepseek-flash
+    api_key_env: DEEPSEEK_API_KEY
+    anthropic_version: "2023-06-01"
+    rate_limit:
+      requests_per_minute: 120
+      burst: 20
+    defaults:
+      max_tokens: 1024
+
+  probe-retry:
+    adapter: openai_responses
+    base_url: ${MOCK_BASE_URL}
+    path: /responses
+    upstream_model: mock-responses
+    api_key: test-key
+    rate_limit:
+      requests_per_minute: 600
+      burst: 100
+    defaults:
+      max_tokens: 256
+
+  probe-ratelimit:
+    adapter: openai_responses
+    base_url: ${MOCK_BASE_URL}
+    path: /responses
+    upstream_model: mock-responses
+    api_key: test-key
+    rate_limit:
+      requests_per_minute: 2
+      burst: 2
+    defaults:
+      max_tokens: 256
