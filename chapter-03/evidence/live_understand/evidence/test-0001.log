@@ -1,0 +1,36 @@
+...FFFF                                                                  [100%]
+================================== FAILURES ===================================
+_____________________________ test_fee_rounds_up ______________________________
+tests\test_service.py:8: in test_fee_rounds_up
+    assert fee_for(1000, 25) == 3
+E   assert 2 == 3
+E    +  where 2 = fee_for(1000, 25)
+________________________ test_fee_has_one_cent_minimum ________________________
+tests\test_service.py:12: in test_fee_has_one_cent_minimum
+    assert fee_for(100, 25) == 1
+E   assert 0 == 1
+E    +  where 0 = fee_for(100, 25)
+_____________________ test_transfer_charges_fee_to_source _____________________
+tests\test_service.py:19: in test_transfer_charges_fee_to_source
+    assert fee == 3
+E   assert 2 == 3
+________________ test_transfer_is_atomic_when_fee_unaffordable ________________
+tests\test_service.py:27: in test_transfer_is_atomic_when_fee_unaffordable
+    with pytest.raises(InsufficientFunds):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE InsufficientFunds
+============================== warnings summary ===============================
+..\..\..\..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\anyio\pytest_plugin.py:14
+  C:\Users\linxia\AppData\Local\Programs\Python\Python312\Lib\site-packages\anyio\pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests\test_service.py::test_fee_rounds_up - assert 2 == 3
+FAILED tests\test_service.py::test_fee_has_one_cent_minimum - assert 0 == 1
+FAILED tests\test_service.py::test_transfer_charges_fee_to_source - assert 2 ...
+FAILED tests\test_service.py::test_transfer_is_atomic_when_fee_unaffordable
+4 failed, 3 passed, 1 warning in 0.15s

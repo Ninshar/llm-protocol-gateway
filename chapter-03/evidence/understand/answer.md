@@ -1,0 +1,1 @@
+结论：fee_for 当前使用向下取整，且缺少 1 分保底，违反 service.py 中的文档约定（见 `src/minibank/service.py:1-35`）。transfer_with_fee 先调用 ledger.transfer 再 withdraw 手续费（`src/minibank/service.py:1-35`）；当余额够转账但不够 cents+fee 时，withdraw 抛出 InsufficientFunds，而钱已转出，因此破坏原子性（ledger 的实现见 `src/minibank/ledger.py:20-30`）。

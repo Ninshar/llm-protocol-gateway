@@ -1,9 +1,12 @@
 .env
 .venv/
+.deps/
+.tmp/
 __pycache__/
 *.pyc
 .pytest_cache/
 pytest-cache-files-*/
+chapter-03/.demo_state/
 **/data/*.db
 **/data/*.db-*
 **/data/*.log

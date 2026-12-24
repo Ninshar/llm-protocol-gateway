@@ -1,0 +1,34 @@
+{
+  "generated_at": "2026-12-24T03:18:07.228+00:00",
+  "results": [
+    {
+      "name": "complete_fix",
+      "run_id": "run-20261224T031801Z-9244ee65",
+      "status": "COMPLETED",
+      "stop_reason": "VERIFIED",
+      "steps_used": 6,
+      "audit_events": 38,
+      "audit_ok": true,
+      "diff_sha256": "57fa603354114dcc8d69b3882fc4447d600ea5a21c1892cf50b33902f7adae2e"
+    },
+    {
+      "name": "checkpoint_recovery",
+      "run_id": "run-20261224T031803Z-fb25abfc",
+      "before_status": "INTERRUPTED",
+      "after_status": "COMPLETED",
+      "steps_used_before": 4,
+      "steps_used_after": 6,
+      "writes_used": 1,
+      "audit_ok": true,
+      "audit_events": 41
+    },
+    {
+      "name": "understand",
+      "run_id": "run-20261224T031806Z-c8bf4f9e",
+      "status": "COMPLETED",
+      "steps_used": 5,
+      "audit_events": 24,
+      "audit_ok": true
+    }
+  ]
+}

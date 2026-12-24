@@ -1,0 +1,46 @@
+{
+  "run_id": "run-20261224T031803Z-fb25abfc",
+  "generated_at": "2026-12-24T03:18:06.874+00:00",
+  "description": "C3: 正常中断后换进程恢复，找回进度、已完成写入不重复、计数不清零",
+  "before_resume": {
+    "status": "INTERRUPTED",
+    "stop_reason": "MODEL_INTERRUPTED",
+    "steps_used": 4,
+    "writes_used": 1,
+    "tool_calls_used": 2,
+    "checkpoints": 6,
+    "transcript_messages": 10,
+    "workspace_fingerprint": "63ad72149e7a338ed1b9b5b1d261cfdb184a4d37281bf6e859d00ca00ddfecc8",
+    "last_checkpoint_id": "ckpt-000006"
+  },
+  "after_resume": {
+    "status": "COMPLETED",
+    "stop_reason": "VERIFIED",
+    "steps_used": 6,
+    "writes_used": 1,
+    "tool_calls_used": 4,
+    "checkpoints": 8,
+    "resume_count": 2,
+    "workspace_fingerprint": "63ad72149e7a338ed1b9b5b1d261cfdb184a4d37281bf6e859d00ca00ddfecc8",
+    "same_run_id": true,
+    "resumed_in_new_process": true,
+    "worker_pid": 63460,
+    "seen_prior_context": true
+  },
+  "resume_worker": {
+    "pid": 63460,
+    "run_id": "run-20261224T031803Z-fb25abfc",
+    "status": "COMPLETED",
+    "stop_reason": "VERIFIED",
+    "steps_used": 6,
+    "tool_calls_used": 4,
+    "writes_used": 1,
+    "test_runs_used": 1,
+    "resume_count": 2,
+    "seen_prior_context": true,
+    "audit_ok": true,
+    "audit_events": 41
+  },
+  "audit_ok": true,
+  "audit_events": 41
+}

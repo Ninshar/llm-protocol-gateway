@@ -1,0 +1,26 @@
+--- a/src/minibank/service.py
++++ b/src/minibank/service.py
+@@ -14,7 +14,9 @@
+         raise ValueError("cents must be positive")
+     if fee_bps < 0:
+         raise ValueError("fee_bps must be non-negative")
+-    return (cents * fee_bps) // 10_000
++    numerator = cents * fee_bps
++    fee = -(-numerator // 10_000)  # ceiling division, no float rounding
++    return max(fee, 1)
+ 
+ 
+ def transfer_with_fee(
+@@ -30,6 +32,12 @@
+     ``cents + fee``, ``InsufficientFunds`` is raised and no balance changes.
+     """
+     fee = fee_for(cents, fee_bps)
++    if source == target:
++        raise ValueError("source and target must differ")
++    # Check the full debit up front so a failing fee withdrawal can never leave
++    # the transfer half-applied.
++    if ledger.balance(source) < cents + fee:
++        raise InsufficientFunds(source)
+     ledger.transfer(source, target, cents)
+     ledger.withdraw(source, fee)
+     return fee
