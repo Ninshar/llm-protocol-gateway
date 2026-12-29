@@ -7,6 +7,12 @@ __pycache__/
 .pytest_cache/
 pytest-cache-files-*/
 chapter-03/.demo_state/
+node_modules/
+dist/
+chapter-04/models/
+chapter-04/_piptemp/
+chapter-04/.agent-memory/*.sqlite3-wal
+chapter-04/.agent-memory/*.sqlite3-shm
 **/data/*.db
 **/data/*.db-*
 **/data/*.log

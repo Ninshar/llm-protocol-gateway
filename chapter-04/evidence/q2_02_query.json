@@ -1,0 +1,233 @@
+{
+  "generated_at": "2026-12-29T05:24:24+00:00",
+  "corpus_version": "initial-30-minutes",
+  "question": "登录会话的有效期是多少分钟？",
+  "dense": [
+    {
+      "node_id": "0fad5a634585978563843e24",
+      "source": "docs/session-rules.md",
+      "text": "## 有效期长度\n\n- 管理后台的登录会话有效期为 30 分钟。\n- 计时方式：从签发时刻开始计算，30 分钟后到期。\n- 空闲会话不自动续期，必须由用户请求触发刷新。",
+      "score": 0.7573612056092325,
+      "dense_rank": null,
+      "bm25_rank": null,
+      "dense_score": null,
+      "bm25_score": null
+    },
+    {
+      "node_id": "aa8ca043d29cb395570c82bf",
+      "source": "docs/payment-session.md",
+      "text": "## 有效期长度\n\n- 支付会话有效期为 5 分钟。\n- 超时后订单进入 `PAY_TIMEOUT` 状态，需要用户重新下单。",
+      "score": 0.6788857513681967,
+      "dense_rank": null,
+      "bm25_rank": null,
+      "dense_score": null,
+      "bm25_score": null
+    },
+    {
+      "node_id": "fe79714ea29bd6586ee7343d",
+      "source": "app/session.py",
+      "text": "\"\"\"登录会话的判定实现。\n\n本模块只负责\"令牌是否仍然有效\"的判断，不负责签发和存储。\n\"\"\"\n\nSESSION_TTL_SECONDS = 30 * 60  # 登录会话有效期，单位秒\n\n\ndef is_session_valid(now, expires_at):\n    \"\"\"判断会话在 now 时刻是否有效。\n\n    参数都是 Unix 时间戳（秒）。\n    到期时刻本身视为已过期。\n    \"\"\"\n    return now < expires_at\n\n\ndef refresh_expiry(now):\n    \"\"\"返回续期后的新到期时间。\"\"\"\n    return now + SESSION_TTL_SECONDS",
+      "score": 0.6713818261311523,
+      "dense_rank": null,
+      "bm25_rank": null,
+      "dense_score": null,
+      "bm25_score": null
+    },
+    {
+      "node_id": "28f4b78e888299d09b5db783",
+      "source": "docs/session-rules.md",
+      "text": "# 登录会话有效期规则\n\n适用服务：login_demo 登录服务。",
+      "score": 0.6661327185579934,
+      "dense_rank": null,
+      "bm25_rank": null,
+      "dense_score": null,
+      "bm25_score": null
+    },
+    {
+      "node_id": "835edd25f3a3e413ccaa5b82",
+      "source": "docs/payment-session.md",
+      "text": "## 与登录会话的区别\n\n- 登录会话 30 分钟、可续期；支付会话 5 分钟、不可续期。\n- 两者共用 `expires_at` 字段名，排查问题时先确认是哪个服务的会话。",
+      "score": 0.658561296465796,
+      "dense_rank": null,
+      "bm25_rank": null,
+      "dense_score": null,
+      "bm25_score": null
+    }
+  ],
+  "bm25": [
+    {
+      "node_id": "835edd25f3a3e413ccaa5b82",
+      "source": "docs/payment-session.md",
+      "text": "## 与登录会话的区别\n\n- 登录会话 30 分钟、可续期；支付会话 5 分钟、不可续期。\n- 两者共用 `expires_at` 字段名，排查问题时先确认是哪个服务的会话。",
+      "score": 3.234940528869629,
+      "dense_rank": null,
+      "bm25_rank": null,
+      "dense_score": null,
+      "bm25_score": null
+    },
+    {
+      "node_id": "0fad5a634585978563843e24",
+      "source": "docs/session-rules.md",
+      "text": "## 有效期长度\n\n- 管理后台的登录会话有效期为 30 分钟。\n- 计时方式：从签发时刻开始计算，30 分钟后到期。\n- 空闲会话不自动续期，必须由用户请求触发刷新。",
+      "score": 2.8815579414367676,
+      "dense_rank": null,
+      "bm25_rank": null,
+      "dense_score": null,
+      "bm25_score": null
+    },
+    {
+      "node_id": "28f4b78e888299d09b5db783",
+      "source": "docs/session-rules.md",
+      "text": "# 登录会话有效期规则\n\n适用服务：login_demo 登录服务。",
+      "score": 2.7964015007019043,
+      "dense_rank": null,
+      "bm25_rank": null,
+      "dense_score": null,
+      "bm25_score": null
+    },
+    {
+      "node_id": "fe79714ea29bd6586ee7343d",
+      "source": "app/session.py",
+      "text": "\"\"\"登录会话的判定实现。\n\n本模块只负责\"令牌是否仍然有效\"的判断，不负责签发和存储。\n\"\"\"\n\nSESSION_TTL_SECONDS = 30 * 60  # 登录会话有效期，单位秒\n\n\ndef is_session_valid(now, expires_at):\n    \"\"\"判断会话在 now 时刻是否有效。\n\n    参数都是 Unix 时间戳（秒）。\n    到期时刻本身视为已过期。\n    \"\"\"\n    return now < expires_at\n\n\ndef refresh_expiry(now):\n    \"\"\"返回续期后的新到期时间。\"\"\"\n    return now + SESSION_TTL_SECONDS",
+      "score": 2.6770505905151367,
+      "dense_rank": null,
+      "bm25_rank": null,
+      "dense_score": null,
+      "bm25_score": null
+    },
+    {
+      "node_id": "6711f23f2da7531ea946b39b",
+      "source": "app/config.py",
+      "text": "\"\"\"项目配置。\n\n注意：这里的 SESSION_TTL_MINUTES 是运维覆盖用的，默认值为空。\n真正的默认有效期常量在 app/session.py。\n\"\"\"\n\nimport os\n\n# 允许运维通过环境变量覆盖登录会话有效期（分钟）。\nSESSION_TTL_MINUTES = os.environ.get(\"SESSION_TTL_MINUTES\", \"\")",
+      "score": 2.496347427368164,
+      "dense_rank": null,
+      "bm25_rank": null,
+      "dense_score": null,
+      "bm25_score": null
+    }
+  ],
+  "hybrid": [
+    {
+      "node_id": "0fad5a634585978563843e24",
+      "source": "docs/session-rules.md",
+      "text": "## 有效期长度\n\n- 管理后台的登录会话有效期为 30 分钟。\n- 计时方式：从签发时刻开始计算，30 分钟后到期。\n- 空闲会话不自动续期，必须由用户请求触发刷新。",
+      "score": 0.03252247488101534,
+      "dense_rank": 1,
+      "bm25_rank": 2,
+      "dense_score": 0.7573612056092325,
+      "bm25_score": 2.8815579414367676
+    },
+    {
+      "node_id": "835edd25f3a3e413ccaa5b82",
+      "source": "docs/payment-session.md",
+      "text": "## 与登录会话的区别\n\n- 登录会话 30 分钟、可续期；支付会话 5 分钟、不可续期。\n- 两者共用 `expires_at` 字段名，排查问题时先确认是哪个服务的会话。",
+      "score": 0.03177805800756621,
+      "dense_rank": 5,
+      "bm25_rank": 1,
+      "dense_score": 0.658561296465796,
+      "bm25_score": 3.234940528869629
+    },
+    {
+      "node_id": "fe79714ea29bd6586ee7343d",
+      "source": "app/session.py",
+      "text": "\"\"\"登录会话的判定实现。\n\n本模块只负责\"令牌是否仍然有效\"的判断，不负责签发和存储。\n\"\"\"\n\nSESSION_TTL_SECONDS = 30 * 60  # 登录会话有效期，单位秒\n\n\ndef is_session_valid(now, expires_at):\n    \"\"\"判断会话在 now 时刻是否有效。\n\n    参数都是 Unix 时间戳（秒）。\n    到期时刻本身视为已过期。\n    \"\"\"\n    return now < expires_at\n\n\ndef refresh_expiry(now):\n    \"\"\"返回续期后的新到期时间。\"\"\"\n    return now + SESSION_TTL_SECONDS",
+      "score": 0.03149801587301587,
+      "dense_rank": 3,
+      "bm25_rank": 4,
+      "dense_score": 0.6713818261311523,
+      "bm25_score": 2.6770505905151367
+    },
+    {
+      "node_id": "28f4b78e888299d09b5db783",
+      "source": "docs/session-rules.md",
+      "text": "# 登录会话有效期规则\n\n适用服务：login_demo 登录服务。",
+      "score": 0.03149801587301587,
+      "dense_rank": 4,
+      "bm25_rank": 3,
+      "dense_score": 0.6661327185579934,
+      "bm25_score": 2.7964015007019043
+    },
+    {
+      "node_id": "aa8ca043d29cb395570c82bf",
+      "source": "docs/payment-session.md",
+      "text": "## 有效期长度\n\n- 支付会话有效期为 5 分钟。\n- 超时后订单进入 `PAY_TIMEOUT` 状态，需要用户重新下单。",
+      "score": 0.016129032258064516,
+      "dense_rank": 2,
+      "bm25_rank": null,
+      "dense_score": 0.6788857513681967,
+      "bm25_score": null
+    }
+  ],
+  "rrf_k": 60,
+  "answer": {
+    "answer": "login_demo 登录会话有效期为 30 分钟，从签发时刻起算，到期即失效 [E1][E3][E4]。空闲不自动续期，需用户请求触发刷新 [E1]。注意区分：支付会话为 5 分钟且不可续期 [E2][E5]。",
+    "model": "deepseek-flash",
+    "usage": {
+      "completion_tokens": 68,
+      "prompt_tokens": 826,
+      "total_tokens": 894,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 640
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 186
+    },
+    "latency_s": 1.403,
+    "cited_ids": [
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5"
+    ],
+    "cited_evidence": [
+      {
+        "id": "E1",
+        "source": "docs/session-rules.md",
+        "node_id": "0fad5a634585978563843e24",
+        "excerpt": "## 有效期长度\n\n- 管理后台的登录会话有效期为 30 分钟。\n- 计时方式：从签发时刻开始计算，30 分钟后到期。\n- 空闲会话不自动续期，必须由用户请求触发刷新。"
+      },
+      {
+        "id": "E2",
+        "source": "docs/payment-session.md",
+        "node_id": "835edd25f3a3e413ccaa5b82",
+        "excerpt": "## 与登录会话的区别\n\n- 登录会话 30 分钟、可续期；支付会话 5 分钟、不可续期。\n- 两者共用 `expires_at` 字段名，排查问题时先确认是哪个服务的会话。"
+      },
+      {
+        "id": "E3",
+        "source": "app/session.py",
+        "node_id": "fe79714ea29bd6586ee7343d",
+        "excerpt": "\"\"\"登录会话的判定实现。\n\n本模块只负责\"令牌是否仍然有效\"的判断，不负责签发和存储。\n\"\"\"\n\nSESSION_TTL_SECONDS = 30 * 60  # 登录会话有效期，单位秒\n\n\ndef is_session_valid(now, expires_at):\n    \"\"\"判断会话在 now 时刻是否有效。\n\n    参数都是 Unix 时间戳（"
+      },
+      {
+        "id": "E4",
+        "source": "docs/session-rules.md",
+        "node_id": "28f4b78e888299d09b5db783",
+        "excerpt": "# 登录会话有效期规则\n\n适用服务：login_demo 登录服务。"
+      },
+      {
+        "id": "E5",
+        "source": "docs/payment-session.md",
+        "node_id": "aa8ca043d29cb395570c82bf",
+        "excerpt": "## 有效期长度\n\n- 支付会话有效期为 5 分钟。\n- 超时后订单进入 `PAY_TIMEOUT` 状态，需要用户重新下单。"
+      }
+    ],
+    "invalid_citations": [],
+    "evidence_count": 5
+  },
+  "validation": {
+    "answer_is_nonempty": true,
+    "citations_present": true,
+    "all_citation_ids_valid": true,
+    "cites_session_rules_or_code": true,
+    "contains_expected_minutes": true
+  }
+}

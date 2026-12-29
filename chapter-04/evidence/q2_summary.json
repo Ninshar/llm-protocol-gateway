@@ -1,0 +1,105 @@
+{
+  "generated_at": "2026-12-29T05:24:32+00:00",
+  "question": "登录会话的有效期是多少分钟？",
+  "initial_answer": "login_demo 登录会话有效期为 30 分钟，从签发时刻起算，到期即失效 [E1][E3][E4]。空闲不自动续期，需用户请求触发刷新 [E1]。注意区分：支付会话为 5 分钟且不可续期 [E2][E5]。",
+  "initial_citations": [
+    {
+      "id": "E1",
+      "source": "docs/session-rules.md",
+      "node_id": "0fad5a634585978563843e24",
+      "excerpt": "## 有效期长度\n\n- 管理后台的登录会话有效期为 30 分钟。\n- 计时方式：从签发时刻开始计算，30 分钟后到期。\n- 空闲会话不自动续期，必须由用户请求触发刷新。"
+    },
+    {
+      "id": "E2",
+      "source": "docs/payment-session.md",
+      "node_id": "835edd25f3a3e413ccaa5b82",
+      "excerpt": "## 与登录会话的区别\n\n- 登录会话 30 分钟、可续期；支付会话 5 分钟、不可续期。\n- 两者共用 `expires_at` 字段名，排查问题时先确认是哪个服务的会话。"
+    },
+    {
+      "id": "E3",
+      "source": "app/session.py",
+      "node_id": "fe79714ea29bd6586ee7343d",
+      "excerpt": "\"\"\"登录会话的判定实现。\n\n本模块只负责\"令牌是否仍然有效\"的判断，不负责签发和存储。\n\"\"\"\n\nSESSION_TTL_SECONDS = 30 * 60  # 登录会话有效期，单位秒\n\n\ndef is_session_valid(now, expires_at):\n    \"\"\"判断会话在 now 时刻是否有效。\n\n    参数都是 Unix 时间戳（"
+    },
+    {
+      "id": "E4",
+      "source": "docs/session-rules.md",
+      "node_id": "28f4b78e888299d09b5db783",
+      "excerpt": "# 登录会话有效期规则\n\n适用服务：login_demo 登录服务。"
+    },
+    {
+      "id": "E5",
+      "source": "docs/payment-session.md",
+      "node_id": "aa8ca043d29cb395570c82bf",
+      "excerpt": "## 有效期长度\n\n- 支付会话有效期为 5 分钟。\n- 超时后订单进入 `PAY_TIMEOUT` 状态，需要用户重新下单。"
+    }
+  ],
+  "updated_answer": "login_demo 登录会话有效期为 20 分钟，从签发时刻起算，到期即失效 [E1][E3][E4]。空闲不自动续期，需用户请求触发刷新 [E1]。注意：支付会话为 5 分钟、不可续期，勿混淆 [E2][E5]。",
+  "updated_citations": [
+    {
+      "id": "E1",
+      "source": "docs/session-rules.md",
+      "node_id": "5360836523c3e0f88fea4eb8",
+      "excerpt": "## 有效期长度\n\n- 管理后台的登录会话有效期为 20 分钟。\n- 计时方式：从签发时刻开始计算，20 分钟后到期。\n- 空闲会话不自动续期，必须由用户请求触发刷新。"
+    },
+    {
+      "id": "E2",
+      "source": "docs/payment-session.md",
+      "node_id": "508d4b788fef60227d48c209",
+      "excerpt": "## 与登录会话的区别\n\n- 登录会话 20 分钟、可续期；支付会话 5 分钟、不可续期。\n- 两者共用 `expires_at` 字段名，排查问题时先确认是哪个服务的会话。"
+    },
+    {
+      "id": "E3",
+      "source": "app/session.py",
+      "node_id": "625af89755fc0e2c01a3cf3c",
+      "excerpt": "\"\"\"登录会话的判定实现。\n\n本模块只负责\"令牌是否仍然有效\"的判断，不负责签发和存储。\n\"\"\"\n\nSESSION_TTL_SECONDS = 20 * 60  # 登录会话有效期，单位秒\n\n\ndef is_session_valid(now, expires_at):\n    \"\"\"判断会话在 now 时刻是否有效。\n\n    参数都是 Unix 时间戳（"
+    },
+    {
+      "id": "E4",
+      "source": "docs/session-rules.md",
+      "node_id": "28f4b78e888299d09b5db783",
+      "excerpt": "# 登录会话有效期规则\n\n适用服务：login_demo 登录服务。"
+    },
+    {
+      "id": "E5",
+      "source": "docs/payment-session.md",
+      "node_id": "aa8ca043d29cb395570c82bf",
+      "excerpt": "## 有效期长度\n\n- 支付会话有效期为 5 分钟。\n- 超时后订单进入 `PAY_TIMEOUT` 状态，需要用户重新下单。"
+    }
+  ],
+  "initial_node_count": 27,
+  "updated_node_count": 27,
+  "removed_node_ids": [
+    "04503949b9998fd5aa5c1168",
+    "0d152288d3b2d6a3ae22a55b",
+    "0fad5a634585978563843e24",
+    "356d31e07929ad3937bcb1de",
+    "528cc62881aeeaa820cc92fd",
+    "81dfd837e5d16f8ea3513494",
+    "835edd25f3a3e413ccaa5b82",
+    "a6da46488c98dd7d418b6118",
+    "b36309afaac9e404ea710696",
+    "dddd90eacea452041ef55acf",
+    "fe79714ea29bd6586ee7343d"
+  ],
+  "added_node_ids": [
+    "048bc5a191e9ffcef6cea6db",
+    "0d15541684a4c01cf05f86c5",
+    "508d4b788fef60227d48c209",
+    "5360836523c3e0f88fea4eb8",
+    "53930c4e4d8ac888380a3fd5",
+    "625af89755fc0e2c01a3cf3c",
+    "6b8afa5ce19a3afd54d04163",
+    "b8acac6572f0662eabeb22ab",
+    "bd2bfd92db267d0cd2422774",
+    "bf22a3f5a62033a1a9c5c6a0",
+    "d8beeb86deef0857d862a04c"
+  ],
+  "embedding_model": "BAAI/bge-small-zh-v1.5",
+  "embedding_dimension": 512,
+  "generation_model": "deepseek-flash",
+  "answer_model_updated": "deepseek-flash",
+  "vector_store": "C:\\Users\\linxia\\Documents\\dsh\\llm-protocol-gateway\\chapter-04\\rag_storage\\vector",
+  "bm25_store": "C:\\Users\\linxia\\Documents\\dsh\\llm-protocol-gateway\\chapter-04\\rag_storage\\bm25",
+  "corpus_version": "updated-20-minutes"
+}

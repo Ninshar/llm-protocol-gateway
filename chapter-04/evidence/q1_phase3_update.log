@@ -1,0 +1,14 @@
+[PHASE 3] 迁移测试并更新长期记忆 · PID 39976 · 2026-12-29T05:27:08+00:00
+[BEFORE] revision=1 · test_path=tests/test_session.py
+[MIGRATE] tests/test_session.py -> tests/auth/test_session.py
+[DOCS] docs/testing.md 已同步为 tests/auth/test_session.py
+[RUN] migrated session test command
+.....                                                                    [100%]
+5 passed in 2.43s
+[RUN RESULT] exit_code=0 · 5 passed
+[UPDATED] revision 1 -> 2 · updated_at=2026-12-29T05:27:11+00:00
+[VALUE] test_path=tests/auth/test_session.py
+[VALUE] run_command=py -m pytest tests/auth/test_session.py -q
+[SAVED] C:\Users\linxia\Documents\dsh\llm-protocol-gateway\chapter-04\.agent-memory\project-memory.sqlite3
+[SOURCE 1] docs/testing.md · ## 测试入口
+[SOURCE 2] tests/auth/test_session.py · 登录会话回归用例

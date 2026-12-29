@@ -1,0 +1,249 @@
+{
+  "generated_at": "2026-12-29T05:24:32+00:00",
+  "corpus_version": "updated-20-minutes",
+  "changes": [
+    {
+      "file": "app/session.py",
+      "replacements": {
+        "30 * 60": 1
+      },
+      "sha256_before": "9eec7917294a60b522ed758edabdabca6e56f50299837772781453eedbfc2c94",
+      "sha256_after": "cb377e5834821c6d2e29091f88cc29eb2003ff0bbef4419531615d1cfb05e69f"
+    },
+    {
+      "file": "docs/faq.md",
+      "replacements": {
+        "30 分钟": 1,
+        "updated date": 1
+      },
+      "sha256_before": "c28750172fb917b2b78da56a9f8649858b9d8a62c1f324f49ea0554f456944c2",
+      "sha256_after": "a57c83a2fed586c60f43d2472b3e747933a3af9484bd46999e73dbe9f0578e5d"
+    },
+    {
+      "file": "docs/payment-session.md",
+      "replacements": {
+        "30 分钟": 1,
+        "updated date": 1
+      },
+      "sha256_before": "9354416930cfcb249a9662ce965c59853735b2d9812fe10cb6654f59b3b3dfdd",
+      "sha256_after": "5f6432c19b0e975c92fd202b1f8fb6033820163e40a316582e1714cc55aa959c"
+    },
+    {
+      "file": "docs/session-rules.md",
+      "replacements": {
+        "管理后台的登录会话有效期为 30 分钟": 1,
+        "30 分钟": 2,
+        "updated date": 1
+      },
+      "sha256_before": "bfa3dbaa5c7b1df408032cc94bb23745ddc5afaa0aa10b3eefb7afab6c4bccdb",
+      "sha256_after": "bd444dd9ff9923c787f9e92a1669808ef73153eaf1c718885773b007c43eeb96"
+    },
+    {
+      "file": "docs/testing-guide.md",
+      "replacements": {
+        "30 分钟": 1,
+        "updated date": 1
+      },
+      "sha256_before": "524507aed1aae8a685618d78f546003a45f7b93adb37435728edb668f5b8cb2c",
+      "sha256_after": "6ea82d9127ce88bd4e88426dca2e782e747c423ff7cd05ef2a4203d314be0f40"
+    },
+    {
+      "file": "tables/session-matrix.csv",
+      "replacements": {
+        "30 分钟": 1
+      },
+      "sha256_before": "e15dbc93c9dda25f1905c5407da6568a8d74ae44e4a6fd9c59ae5ff08ebcd616",
+      "sha256_after": "b010db9fadea8a2a38039b11d08683353814d5e35ff7bd17fac27f115d4d1dc0"
+    }
+  ],
+  "old_node_count": 27,
+  "new_node_count": 27,
+  "removed_node_ids": [
+    "04503949b9998fd5aa5c1168",
+    "0d152288d3b2d6a3ae22a55b",
+    "0fad5a634585978563843e24",
+    "356d31e07929ad3937bcb1de",
+    "528cc62881aeeaa820cc92fd",
+    "81dfd837e5d16f8ea3513494",
+    "835edd25f3a3e413ccaa5b82",
+    "a6da46488c98dd7d418b6118",
+    "b36309afaac9e404ea710696",
+    "dddd90eacea452041ef55acf",
+    "fe79714ea29bd6586ee7343d"
+  ],
+  "added_node_ids": [
+    "048bc5a191e9ffcef6cea6db",
+    "0d15541684a4c01cf05f86c5",
+    "508d4b788fef60227d48c209",
+    "5360836523c3e0f88fea4eb8",
+    "53930c4e4d8ac888380a3fd5",
+    "625af89755fc0e2c01a3cf3c",
+    "6b8afa5ce19a3afd54d04163",
+    "b8acac6572f0662eabeb22ab",
+    "bd2bfd92db267d0cd2422774",
+    "bf22a3f5a62033a1a9c5c6a0",
+    "d8beeb86deef0857d862a04c"
+  ],
+  "removed_node_sources": [
+    "app/session.py",
+    "docs/faq.md",
+    "docs/payment-session.md",
+    "docs/session-rules.md",
+    "docs/testing-guide.md",
+    "tables/session-matrix.csv"
+  ],
+  "old_stale_node_ids": [
+    "0d152288d3b2d6a3ae22a55b",
+    "0fad5a634585978563843e24",
+    "528cc62881aeeaa820cc92fd",
+    "835edd25f3a3e413ccaa5b82",
+    "a6da46488c98dd7d418b6118",
+    "b36309afaac9e404ea710696",
+    "fe79714ea29bd6586ee7343d"
+  ],
+  "old_stale_node_ids_still_in_current_index": [],
+  "unchanged_node_ids_retained": [
+    "06382704caf93864161e33bd",
+    "11cfc27ca4eb1120a2fea60f",
+    "1361c782b5beb7998c82bf8c",
+    "28f4b78e888299d09b5db783",
+    "35ced03d61fe8dfb5d680398",
+    "38a2535cd3b120812478adf3",
+    "4005a293a7308d6609dd63b5",
+    "4f9226c2219b1094179cc6d4",
+    "614b15506c71634db17d372e",
+    "6711f23f2da7531ea946b39b",
+    "80148cbda04427d10125ec9b",
+    "a482377457ee599be6d46355",
+    "aa8ca043d29cb395570c82bf",
+    "b02530f80384cc112817162d",
+    "e6f7de5d7bf502eacbacf323",
+    "faa41e12c2e09c487223162a"
+  ],
+  "stale_patterns_in_current_nodes": [],
+  "stale_patterns_in_files": [],
+  "hybrid_after": [
+    {
+      "node_id": "5360836523c3e0f88fea4eb8",
+      "source": "docs/session-rules.md",
+      "text": "## 有效期长度\n\n- 管理后台的登录会话有效期为 20 分钟。\n- 计时方式：从签发时刻开始计算，20 分钟后到期。\n- 空闲会话不自动续期，必须由用户请求触发刷新。",
+      "score": 0.03252247488101534,
+      "dense_rank": 1,
+      "bm25_rank": 2,
+      "dense_score": 0.7539174467798287,
+      "bm25_score": 2.8815579414367676
+    },
+    {
+      "node_id": "508d4b788fef60227d48c209",
+      "source": "docs/payment-session.md",
+      "text": "## 与登录会话的区别\n\n- 登录会话 20 分钟、可续期；支付会话 5 分钟、不可续期。\n- 两者共用 `expires_at` 字段名，排查问题时先确认是哪个服务的会话。",
+      "score": 0.03177805800756621,
+      "dense_rank": 5,
+      "bm25_rank": 1,
+      "dense_score": 0.6532529502483163,
+      "bm25_score": 3.234940528869629
+    },
+    {
+      "node_id": "625af89755fc0e2c01a3cf3c",
+      "source": "app/session.py",
+      "text": "\"\"\"登录会话的判定实现。\n\n本模块只负责\"令牌是否仍然有效\"的判断，不负责签发和存储。\n\"\"\"\n\nSESSION_TTL_SECONDS = 20 * 60  # 登录会话有效期，单位秒\n\n\ndef is_session_valid(now, expires_at):\n    \"\"\"判断会话在 now 时刻是否有效。\n\n    参数都是 Unix 时间戳（秒）。\n    到期时刻本身视为已过期。\n    \"\"\"\n    return now < expires_at\n\n\ndef refresh_expiry(now):\n    \"\"\"返回续期后的新到期时间。\"\"\"\n    return now + SESSION_TTL_SECONDS",
+      "score": 0.03149801587301587,
+      "dense_rank": 3,
+      "bm25_rank": 4,
+      "dense_score": 0.6684340731124506,
+      "bm25_score": 2.6770505905151367
+    },
+    {
+      "node_id": "28f4b78e888299d09b5db783",
+      "source": "docs/session-rules.md",
+      "text": "# 登录会话有效期规则\n\n适用服务：login_demo 登录服务。",
+      "score": 0.03149801587301587,
+      "dense_rank": 4,
+      "bm25_rank": 3,
+      "dense_score": 0.6661327185579934,
+      "bm25_score": 2.7964015007019043
+    },
+    {
+      "node_id": "aa8ca043d29cb395570c82bf",
+      "source": "docs/payment-session.md",
+      "text": "## 有效期长度\n\n- 支付会话有效期为 5 分钟。\n- 超时后订单进入 `PAY_TIMEOUT` 状态，需要用户重新下单。",
+      "score": 0.016129032258064516,
+      "dense_rank": 2,
+      "bm25_rank": null,
+      "dense_score": 0.6788857513681967,
+      "bm25_score": null
+    }
+  ],
+  "answer": {
+    "answer": "login_demo 登录会话有效期为 20 分钟，从签发时刻起算，到期即失效 [E1][E3][E4]。空闲不自动续期，需用户请求触发刷新 [E1]。注意：支付会话为 5 分钟、不可续期，勿混淆 [E2][E5]。",
+    "model": "deepseek-flash",
+    "usage": {
+      "completion_tokens": 70,
+      "prompt_tokens": 831,
+      "total_tokens": 901,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 640
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 191
+    },
+    "latency_s": 0.807,
+    "cited_ids": [
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5"
+    ],
+    "cited_evidence": [
+      {
+        "id": "E1",
+        "source": "docs/session-rules.md",
+        "node_id": "5360836523c3e0f88fea4eb8",
+        "excerpt": "## 有效期长度\n\n- 管理后台的登录会话有效期为 20 分钟。\n- 计时方式：从签发时刻开始计算，20 分钟后到期。\n- 空闲会话不自动续期，必须由用户请求触发刷新。"
+      },
+      {
+        "id": "E2",
+        "source": "docs/payment-session.md",
+        "node_id": "508d4b788fef60227d48c209",
+        "excerpt": "## 与登录会话的区别\n\n- 登录会话 20 分钟、可续期；支付会话 5 分钟、不可续期。\n- 两者共用 `expires_at` 字段名，排查问题时先确认是哪个服务的会话。"
+      },
+      {
+        "id": "E3",
+        "source": "app/session.py",
+        "node_id": "625af89755fc0e2c01a3cf3c",
+        "excerpt": "\"\"\"登录会话的判定实现。\n\n本模块只负责\"令牌是否仍然有效\"的判断，不负责签发和存储。\n\"\"\"\n\nSESSION_TTL_SECONDS = 20 * 60  # 登录会话有效期，单位秒\n\n\ndef is_session_valid(now, expires_at):\n    \"\"\"判断会话在 now 时刻是否有效。\n\n    参数都是 Unix 时间戳（"
+      },
+      {
+        "id": "E4",
+        "source": "docs/session-rules.md",
+        "node_id": "28f4b78e888299d09b5db783",
+        "excerpt": "# 登录会话有效期规则\n\n适用服务：login_demo 登录服务。"
+      },
+      {
+        "id": "E5",
+        "source": "docs/payment-session.md",
+        "node_id": "aa8ca043d29cb395570c82bf",
+        "excerpt": "## 有效期长度\n\n- 支付会话有效期为 5 分钟。\n- 超时后订单进入 `PAY_TIMEOUT` 状态，需要用户重新下单。"
+      }
+    ],
+    "invalid_citations": [],
+    "evidence_count": 5
+  },
+  "validation": {
+    "answer_is_nonempty": true,
+    "citations_present": true,
+    "all_citation_ids_valid": true,
+    "cites_session_rules_or_code": true,
+    "contains_expected_minutes": true,
+    "does_not_use_old_minutes": true
+  }
+}

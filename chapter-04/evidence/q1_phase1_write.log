@@ -1,0 +1,15 @@
+[PHASE 1] 写入项目长期记忆 · PID 53776 · 2026-12-29T05:27:05+00:00
+[PROJECT] C:\Users\linxia\Documents\dsh\llm-protocol-gateway\chapter-04\login_demo
+[READ] docs/testing.md -> test_path=tests/test_session.py
+[READ] docs/testing.md -> run_command=py -m pytest tests/test_session.py -q
+[CHECK] source test file exists: True · C:\Users\linxia\Documents\dsh\llm-protocol-gateway\chapter-04\login_demo\tests\test_session.py
+[RUN] initial session test command
+.....                                                                    [100%]
+5 passed in 2.41s
+[RUN RESULT] exit_code=0 · 5 passed
+[SAVED] C:\Users\linxia\Documents\dsh\llm-protocol-gateway\chapter-04\.agent-memory\project-memory.sqlite3
+[MEMORY] key=session_test_entry · kind=testing · revision=1 · id=1
+[SOURCE 1] docs/testing.md · ## 测试入口
+[SOURCE 2] tests/test_session.py · 登录会话回归用例
+[VALUE] test_path=tests/test_session.py
+[VALUE] run_command=py -m pytest tests/test_session.py -q

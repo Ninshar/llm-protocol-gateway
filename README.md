@@ -7,6 +7,7 @@
 | 第一章 | LLM 统一协议网关 | [`chapter-01/`](chapter-01/README.md) | ✅ 真实 DeepSeek API 验收 15/15 检查通过 |
 | 第二章 | 工具治理与权限状态机（转账工具） | [`chapter-02/`](chapter-02/README.md) | ✅ 5 项验收 / 14 条用例全部通过 |
 | 第三章 | 基于 smolagents 的 Guarded Coding Harness | [`chapter-03/`](chapter-03/README.md) | ✅ 32 项离线测试通过；DeepSeek 真实跑通代码理解与测试修复 |
+| 第四章 | 项目长期记忆与 LlamaIndex 混合检索 RAG | [`chapter-04/`](chapter-04/README.md) | ✅ SQLite 记忆三阶段跑通；BGE + BM25 + RRF 真实检索与 DeepSeek 回答通过 |
 
 ## 目录结构
 
@@ -41,6 +42,14 @@
 │   ├── tests/                  # 6 个验收测试文件，32 项测试
 │   ├── evidence/               # pytest 输出/完整运行/审计/恢复记录
 │   └── README.md               # 第三章完整说明
+├── chapter-04/                 # 第四章：项目长期记忆 + RAG
+│   ├── project_memory/         # SQLite 记忆存储与 JSON CLI
+│   ├── login_demo/             # 课程登录项目 + 会话测试
+│   ├── rag_lab/                # 资料副本、LlamaIndex 索引与生成
+│   ├── scripts/                # 两题演示与截图渲染
+│   ├── rag_storage/            # 持久化向量与 BM25 索引
+│   ├── evidence/               # 日志、JSON 证据、六张截图
+│   └── README.md               # 第四章完整说明
 └── README.md
 ```
 
@@ -90,6 +99,19 @@ py scripts/run_live.py --mode fix_tests --model deepseek-flash
 py scripts/run_live.py --mode understand --model deepseek-flash
 ```
 
+### 第四章：项目长期记忆与混合检索 RAG
+
+```bash
+cd chapter-04
+py -m pip install -r requirements.txt
+npm --prefix login_demo install
+cp .env.example .env          # 填入 DEEPSEEK_API_KEY
+
+py scripts/q1_memory_demo.py  # 写入记忆 → 新进程读取 → 迁移测试并更新
+py scripts/q2_rag_demo.py     # BGE/BM25/RRF 建库 → 查询对比 → 改 20 分钟后重建
+py -m pytest -q
+```
+
 ## 章节概览
 
 ### 第一章 · LLM Protocol Gateway
@@ -104,9 +126,14 @@ py scripts/run_live.py --mode understand --model deepseek-flash
 
 不修改 smolagents 核心，通过继承 `ToolCallingAgent` + 自定义 `Tool` + `step_callbacks` + `final_answer_checks` 加入程序化的门禁、沙箱、一次性审批、预算、哈希链审计、Checkpoint 恢复与最终验收。模型负责决策，程序负责边界与证据；支持“测试修复（`fix_tests`）”和“代码理解（`understand`）”两类仓库任务。详见 [chapter-03/README.md](chapter-03/README.md) 与 [evidence/](chapter-03/evidence/)。
 
+### 第四章 · 项目长期记忆与 LlamaIndex 混合检索 RAG
+
+第一题实现按项目路径隔离的 SQLite 长期记忆（写入、查找读取、更新、删除、来源与修订历史），用三个独立进程演示“写入 → 重启读取 → 测试迁移后更新”。第二题基于课程登录会话资料副本，用 LlamaIndex 对同一批节点建立真实 BGE 向量索引与 BM25 索引，比较向量、BM25、RRF 三路检索，并调用真实 DeepSeek 生成带编号引用的回答；资料改为 20 分钟后同步重建两路索引，旧分块退出当前检索。详见 [chapter-04/README.md](chapter-04/README.md)。
+
 ## 说明
 
-- 三个章节互不依赖，可分别独立运行。
+- 四个章节互不依赖，可分别独立运行。
 - `.env`、数据库、日志等运行产物均已在 `.gitignore` 中忽略，请勿提交真实 Key。
 - 第一章的验收证据来自真实 DeepSeek API 调用，只包含模型输出与统计，不包含 API Key。
 - 第三章的 `evidence/live_*` 来自真实 DeepSeek（`deepseek-flash`）调用，证据中不包含 API Key；离线演示与测试不依赖网络。
+- 第四章的证据同样来自真实 BGE 模型与 DeepSeek 调用，运行日志不包含 API Key；截图和原始日志见 [chapter-04/evidence/](chapter-04/evidence/)。

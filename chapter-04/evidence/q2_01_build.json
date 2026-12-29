@@ -1,0 +1,224 @@
+{
+  "generated_at": "2026-12-29T05:24:20+00:00",
+  "corpus_version": "initial-30-minutes",
+  "corpus": {
+    "file_count": 8,
+    "files": [
+      {
+        "file": "app/auth.py",
+        "bytes": 2954,
+        "sha256": "99808bb37e7c869a86f36963148f065b1b399cd943f3e29a94e2e540e971558f"
+      },
+      {
+        "file": "app/config.py",
+        "bytes": 319,
+        "sha256": "a8819d4c86fd9627f688e14b5901f6f0d13abef5fd22c8418d700743691516df"
+      },
+      {
+        "file": "app/session.py",
+        "bytes": 534,
+        "sha256": "3ed948f9eac701f75527c90e9192644b404f4cd4ba07c63660469b4cf45e05e6"
+      },
+      {
+        "file": "docs/faq.md",
+        "bytes": 668,
+        "sha256": "5171fd210852f7fdbcf797dd857756430a934b7446355b89880f0d0118918ebe"
+      },
+      {
+        "file": "docs/payment-session.md",
+        "bytes": 695,
+        "sha256": "bba56db72f55502687b182dbd21f9125b2cb537818ee988ca1fba3ee96d3979b"
+      },
+      {
+        "file": "docs/session-rules.md",
+        "bytes": 907,
+        "sha256": "29b0d55a15ee722458079aec7a8392eba320b5a61e008e42ec3a1e87a7975829"
+      },
+      {
+        "file": "docs/testing-guide.md",
+        "bytes": 864,
+        "sha256": "3e0aa4e22de67f7c806f63ba2760bbc006dec6d1afb3f0a5a77725b27bd94212"
+      },
+      {
+        "file": "tables/session-matrix.csv",
+        "bytes": 364,
+        "sha256": "1c94af9cbf9dfc200eb7f2631afc95668d5c785b3ce12b20647326c3fdfafb8d"
+      }
+    ]
+  },
+  "document_count": 8,
+  "node_count": 27,
+  "embedding": {
+    "model": "BAAI/bge-small-zh-v1.5",
+    "dimension": 512,
+    "device": "cpu",
+    "real_pretrained": true
+  },
+  "splitter": {
+    "name": "SentenceSplitter (with MarkdownNodeParser for .md)",
+    "chunk_size": 220,
+    "chunk_overlap": 32
+  },
+  "vector_store": {
+    "path": "C:\\Users\\linxia\\Documents\\dsh\\llm-protocol-gateway\\chapter-04\\rag_storage\\vector",
+    "files": [
+      "default__vector_store.json",
+      "docstore.json",
+      "graph_store.json",
+      "image__vector_store.json",
+      "index_store.json",
+      "manifest.json"
+    ]
+  },
+  "bm25_store": {
+    "path": "C:\\Users\\linxia\\Documents\\dsh\\llm-protocol-gateway\\chapter-04\\rag_storage\\bm25",
+    "retriever": "llama_index.retrievers.bm25.BM25Retriever",
+    "tokenizer": "ASCII word/identifier + CJK character bigrams",
+    "nodes_file": "C:\\Users\\linxia\\Documents\\dsh\\llm-protocol-gateway\\chapter-04\\rag_storage\\bm25\\nodes.json"
+  },
+  "sample_chunk": {
+    "node_id": "0fad5a634585978563843e24",
+    "source": "docs/session-rules.md",
+    "title": "登录会话有效期规则",
+    "text": "## 有效期长度\n\n- 管理后台的登录会话有效期为 30 分钟。\n- 计时方式：从签发时刻开始计算，30 分钟后到期。\n- 空闲会话不自动续期，必须由用户请求触发刷新。",
+    "characters": 84
+  },
+  "nodes": [
+    {
+      "node_id": "80148cbda04427d10125ec9b",
+      "source": "app/auth.py",
+      "text": "\"\"\"登录与退出的入口。\n\n本模块负责令牌的生命周期：签发、校验、续期、失效。\n退出登录功能尚未实现，见 logout() 的 TODO。\n\"\"\"\n\nfrom __future__ import annotations\n\nimport hashlib\nimport hmac\nimport secrets\nimport time\n\nfrom .session import SESSION_TTL_SECONDS, is_session_valid, refresh_expiry\n\n_TOKEN_STORE: dict[str, dict] = {}\n_SECRET = b\"login-demo-secret\"\n\n\ndef _sign(token: str) -> str:\n    \"\"\"给令牌做一次 HMAC，防止客户端伪造。\"\"\"\n    return hmac.new(_SECRET, token.encode(), hashlib.sha256).hexdigest()[:16]"
+    },
+    {
+      "node_id": "614b15506c71634db17d372e",
+      "source": "app/auth.py",
+      "text": "def issue_token(user_id: str, now: int | None = None) -> str:\n    \"\"\"签发一个新的会话令牌，并把到期时间写进存储。\"\"\"\n    now = int(now if now is not None else time.time())\n    raw = f\"{user_id}.{now}.{secrets.token_hex(8)}\"\n    token = f\"{raw}.{_sign(raw)}\"\n    _TOKEN_STORE[token] = {\n        \"user_id\": user_id,\n        \"issued_at\": now,\n        \"expires_at\": refresh_expiry(now),\n    }\n    return token\n\n\ndef verify_token(token: str) -> bool:\n    \"\"\"校验签名，签名不对直接判为无效。\"\"\"\n    if token.count(\".\") != 3:\n        return False\n    raw, signature = token.rsplit(\".\", 1)\n    return hmac.compare_digest(_sign(raw), signature)"
+    },
+    {
+      "node_id": "faa41e12c2e09c487223162a",
+      "source": "app/auth.py",
+      "text": "def check(token: str, now: int | None = None) -> bool:\n    \"\"\"按令牌查询会话是否有效。\"\"\"\n    if not verify_token(token):\n        return False\n    record = _TOKEN_STORE.get(token)\n    if record is None:\n        return False\n    now = int(now if now is not None else time.time())\n    return is_session_valid(now, record[\"expires_at\"])\n\n\ndef expire_at(token: str) -> int | None:\n    \"\"\"返回令牌的到期时间戳，令牌不存在时返回 None。\"\"\"\n    record = _TOKEN_STORE.get(token)\n    return record[\"expires_at\"] if record else None"
+    },
+    {
+      "node_id": "35ced03d61fe8dfb5d680398",
+      "source": "app/auth.py",
+      "text": "def touch(token: str, now: int | None = None) -> int | None:\n    \"\"\"用户有请求时续期，返回新的到期时间。\"\"\"\n    record = _TOKEN_STORE.get(token)\n    if record is None:\n        return None\n    now = int(now if now is not None else time.time())\n    if not is_session_valid(now, record[\"expires_at\"]):\n        return None\n    record[\"expires_at\"] = refresh_expiry(now)\n    return record[\"expires_at\"]"
+    },
+    {
+      "node_id": "4005a293a7308d6609dd63b5",
+      "source": "app/auth.py",
+      "text": "def purge_expired(now: int | None = None) -> int:\n    \"\"\"清理已过期的记录，返回清理条数。\"\"\"\n    now = int(now if now is not None else time.time())\n    dead = [t for t, r in _TOKEN_STORE.items() if not is_session_valid(now, r[\"expires_at\"])]\n    for token in dead:\n        _TOKEN_STORE.pop(token, None)\n    return len(dead)\n\n\ndef logout(token: str) -> None:\n    \"\"\"退出登录：让令牌立即失效。\n\n    TODO: 尚未实现。需要删除 _TOKEN_STORE 中的记录，\n    并按 docs/testing-guide.md 补一条 test_logout_invalidates 用例。\n    \"\"\"\n    raise NotImplementedError(\"logout is not implemented yet\")"
+    },
+    {
+      "node_id": "6711f23f2da7531ea946b39b",
+      "source": "app/config.py",
+      "text": "\"\"\"项目配置。\n\n注意：这里的 SESSION_TTL_MINUTES 是运维覆盖用的，默认值为空。\n真正的默认有效期常量在 app/session.py。\n\"\"\"\n\nimport os\n\n# 允许运维通过环境变量覆盖登录会话有效期（分钟）。\nSESSION_TTL_MINUTES = os.environ.get(\"SESSION_TTL_MINUTES\", \"\")"
+    },
+    {
+      "node_id": "fe79714ea29bd6586ee7343d",
+      "source": "app/session.py",
+      "text": "\"\"\"登录会话的判定实现。\n\n本模块只负责\"令牌是否仍然有效\"的判断，不负责签发和存储。\n\"\"\"\n\nSESSION_TTL_SECONDS = 30 * 60  # 登录会话有效期，单位秒\n\n\ndef is_session_valid(now, expires_at):\n    \"\"\"判断会话在 now 时刻是否有效。\n\n    参数都是 Unix 时间戳（秒）。\n    到期时刻本身视为已过期。\n    \"\"\"\n    return now < expires_at\n\n\ndef refresh_expiry(now):\n    \"\"\"返回续期后的新到期时间。\"\"\"\n    return now + SESSION_TTL_SECONDS"
+    },
+    {
+      "node_id": "04503949b9998fd5aa5c1168",
+      "source": "docs/faq.md",
+      "text": "---\nservice: login_demo\ntopic: troubleshooting\nowner: 认证组\nupdated: 2026-09-25\n---"
+    },
+    {
+      "node_id": "b36309afaac9e404ea710696",
+      "source": "docs/faq.md",
+      "text": "## 用户反馈\"登录状态老是掉\"\n\n1. 先确认会话有效期配置是否被改过，默认 30 分钟。\n2. 再看是不是恰好卡在到期时刻被判定为无效，检查边界用例。\n3. 最后确认前端是否在响应里正确保存了新的令牌。"
+    },
+    {
+      "node_id": "1361c782b5beb7998c82bf8c",
+      "source": "docs/faq.md",
+      "text": "## 能否把有效期改长一点\n\n- 可以，但需要产品确认。修改前先读 `docs/session-rules.md`，不要直接改代码常量。"
+    },
+    {
+      "node_id": "38a2535cd3b120812478adf3",
+      "source": "docs/faq.md",
+      "text": "## 忘记测试命令怎么办\n\n- 见 `docs/testing-guide.md`，入口是 `python -m pytest tests/test_session.py -q`。"
+    },
+    {
+      "node_id": "81dfd837e5d16f8ea3513494",
+      "source": "docs/payment-session.md",
+      "text": "---\nservice: pay_gateway\ntopic: session-expiry\nowner: 支付组\nupdated: 2026-08-15\n---"
+    },
+    {
+      "node_id": "b02530f80384cc112817162d",
+      "source": "docs/payment-session.md",
+      "text": "# 支付会话规则\n\n适用服务：pay_gateway 收单网关。本文与登录服务无关。"
+    },
+    {
+      "node_id": "aa8ca043d29cb395570c82bf",
+      "source": "docs/payment-session.md",
+      "text": "## 有效期长度\n\n- 支付会话有效期为 5 分钟。\n- 超时后订单进入 `PAY_TIMEOUT` 状态，需要用户重新下单。"
+    },
+    {
+      "node_id": "e6f7de5d7bf502eacbacf323",
+      "source": "docs/payment-session.md",
+      "text": "## 到期边界\n\n- 支付会话在 `now >= expires_at` 时置为超时。\n- 与登录会话不同，支付会话到期后不刷新，只能重建。"
+    },
+    {
+      "node_id": "835edd25f3a3e413ccaa5b82",
+      "source": "docs/payment-session.md",
+      "text": "## 与登录会话的区别\n\n- 登录会话 30 分钟、可续期；支付会话 5 分钟、不可续期。\n- 两者共用 `expires_at` 字段名，排查问题时先确认是哪个服务的会话。"
+    },
+    {
+      "node_id": "dddd90eacea452041ef55acf",
+      "source": "docs/session-rules.md",
+      "text": "---\nservice: login_demo\ntopic: session-expiry\nowner: 认证组\nupdated: 2026-10-01\n---"
+    },
+    {
+      "node_id": "28f4b78e888299d09b5db783",
+      "source": "docs/session-rules.md",
+      "text": "# 登录会话有效期规则\n\n适用服务：login_demo 登录服务。"
+    },
+    {
+      "node_id": "0fad5a634585978563843e24",
+      "source": "docs/session-rules.md",
+      "text": "## 有效期长度\n\n- 管理后台的登录会话有效期为 30 分钟。\n- 计时方式：从签发时刻开始计算，30 分钟后到期。\n- 空闲会话不自动续期，必须由用户请求触发刷新。"
+    },
+    {
+      "node_id": "a482377457ee599be6d46355",
+      "source": "docs/session-rules.md",
+      "text": "## 到期边界\n\n- 项目约定：当前时刻恰好等于到期时刻时，会话必须判定为无效。\n- 也就是说，`now == expires_at` 属于已过期。\n- 实现上有效条件写作 `now < expires_at`，不要写成 `now <= expires_at`。"
+    },
+    {
+      "node_id": "a6da46488c98dd7d418b6118",
+      "source": "docs/session-rules.md",
+      "text": "## 续期\n\n- 用户发起请求后，服务在响应返回前刷新 `expires_at`。\n- 新的到期时间 = 请求到达时刻 + 30 分钟。"
+    },
+    {
+      "node_id": "4f9226c2219b1094179cc6d4",
+      "source": "docs/session-rules.md",
+      "text": "## 不适用范围\n\n- 本节规则只约束登录会话，不适用于支付会话、匿名浏览会话。"
+    },
+    {
+      "node_id": "356d31e07929ad3937bcb1de",
+      "source": "docs/testing-guide.md",
+      "text": "---\nservice: login_demo\ntopic: testing\nowner: 认证组\nupdated: 2026-09-20\n---"
+    },
+    {
+      "node_id": "06382704caf93864161e33bd",
+      "source": "docs/testing-guide.md",
+      "text": "## 测试入口\n\n- 统一入口：`python -m pytest tests/test_session.py -q`\n- 不要直接敲 `pytest tests/test_session.py`，项目的 CI 只认 `python -m pytest` 形式。\n- 运行前先激活虚拟环境：`source .venv/bin/activate`。"
+    },
+    {
+      "node_id": "528cc62881aeeaa820cc92fd",
+      "source": "docs/testing-guide.md",
+      "text": "## 关键用例\n\n- `test_expire_boundary`：覆盖 `now == expires_at`，期望返回 `False`。\n- `test_refresh_extends_ttl`：覆盖续期后到期时间被推后 30 分钟。\n- `test_logout_invalidates`：退出登录后，同一个会话令牌应判定为无效。"
+    },
+    {
+      "node_id": "11cfc27ca4eb1120a2fea60f",
+      "source": "docs/testing-guide.md",
+      "text": "## 提交前检查\n\n- 单元测试必须全绿。\n- 不要为了通过测试去修改测试文件，测试文件由维护者负责。\n- 新增功能要补一条对应用例，并在提交说明里写清用例名。"
+    },
+    {
+      "node_id": "0d152288d3b2d6a3ae22a55b",
+      "source": "tables/session-matrix.csv",
+      "text": "服务,会话类型,有效期,可续期,到期边界处理,负责人\nlogin_demo,登录会话,30 分钟,是,恰好到期视为无效,认证组\npay_gateway,支付会话,5 分钟,否,到期即置为超时,支付组\nlogin_demo,匿名浏览会话,120 分钟,是,到期后重新签发,认证组\nlogin_demo,记住我令牌,30 天,是,到期需重新登录,认证组"
+    }
+  ],
+  "reloaded_from_disk": true
+}

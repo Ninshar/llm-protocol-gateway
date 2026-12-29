@@ -1,0 +1,87 @@
+[PHASE 1] 建立索引并保存 · 2026-12-29T05:24:02+00:00
+[READ] Python + LlamaIndex Document 读取资料目录：C:\Users\linxia\Documents\dsh\llm-protocol-gateway\chapter-04\rag_lab\corpus
+[EMBEDDING] 真实预训练模型 BAAI/bge-small-zh-v1.5（CPU）
+[CORPUS] 8 个资料文件 -> 27 个节点（同一批节点供两路索引使用）
+[SPLITTER] SentenceSplitter · chunk_size=220 · overlap=32
+[EMBEDDING] model=BAAI/bge-small-zh-v1.5 · dimension=512
+[SAVE] vector index -> C:\Users\linxia\Documents\dsh\llm-protocol-gateway\chapter-04\rag_storage\vector
+       files=default__vector_store.json, docstore.json, graph_store.json, image__vector_store.json, index_store.json, manifest.json
+[SAVE] BM25 nodes -> C:\Users\linxia\Documents\dsh\llm-protocol-gateway\chapter-04\rag_storage\bm25\nodes.json · manifest -> C:\Users\linxia\Documents\dsh\llm-protocol-gateway\chapter-04\rag_storage\bm25\manifest.json
+[BM25] tokenizer=ASCII words + CJK character bigrams · nodes=27
+[RELOAD] 从磁盘重新加载两路索引 ...
+[RELOAD OK] nodes=27 · dimension=512
+[SAMPLE CHUNK]
+  node_id=0fad5a634585978563843e24
+  source=docs/session-rules.md · title=登录会话有效期规则 · chars=84
+  | ## 有效期长度
+  | 
+  | - 管理后台的登录会话有效期为 30 分钟。
+  | - 计时方式：从签发时刻开始计算，30 分钟后到期。
+  | - 空闲会话不自动续期，必须由用户请求触发刷新。
+[BUILD DONE] 两路索引已持久化，后续查询均从磁盘加载。
+
+[PHASE 2] 查询对比与回答 · 2026-12-29T05:24:20+00:00
+[QUESTION] 登录会话的有效期是多少分钟？
+[VECTOR / BGE] top-5
+  1. score=0.7574 · docs/session-rules.md · ## 有效期长度 - 管理后台的登录会话有效期为 30 分钟。 - 计时方式：从签发时刻开始计算，30 分钟后到期。 - 空闲会…
+  2. score=0.6789 · docs/payment-session.md · ## 有效期长度 - 支付会话有效期为 5 分钟。 - 超时后订单进入 `PAY_TIMEOUT` 状态，需要用户重新下单。
+  3. score=0.6714 · app/session.py · """登录会话的判定实现。 本模块只负责"令牌是否仍然有效"的判断，不负责签发和存储。 """ SESSION_TTL_SECO…
+  4. score=0.6661 · docs/session-rules.md · # 登录会话有效期规则 适用服务：login_demo 登录服务。
+  5. score=0.6586 · docs/payment-session.md · ## 与登录会话的区别 - 登录会话 30 分钟、可续期；支付会话 5 分钟、不可续期。 - 两者共用 `expires_at`…
+[BM25 / KEYWORD] top-5
+  1. score=3.2349 · docs/payment-session.md · ## 与登录会话的区别 - 登录会话 30 分钟、可续期；支付会话 5 分钟、不可续期。 - 两者共用 `expires_at`…
+  2. score=2.8816 · docs/session-rules.md · ## 有效期长度 - 管理后台的登录会话有效期为 30 分钟。 - 计时方式：从签发时刻开始计算，30 分钟后到期。 - 空闲会…
+  3. score=2.7964 · docs/session-rules.md · # 登录会话有效期规则 适用服务：login_demo 登录服务。
+  4. score=2.6771 · app/session.py · """登录会话的判定实现。 本模块只负责"令牌是否仍然有效"的判断，不负责签发和存储。 """ SESSION_TTL_SECO…
+  5. score=2.4963 · app/config.py · """项目配置。 注意：这里的 SESSION_TTL_MINUTES 是运维覆盖用的，默认值为空。 真正的默认有效期常量在 a…
+[RRF HYBRID] top-5
+  1. rrf=0.03252 dense#1 bm25#2 · docs/session-rules.md · ## 有效期长度 - 管理后台的登录会话有效期为 30 分钟。 - 计时方式：从签发时刻开始计算，30 分钟后到期。 - 空闲会…
+  2. rrf=0.03178 dense#5 bm25#1 · docs/payment-session.md · ## 与登录会话的区别 - 登录会话 30 分钟、可续期；支付会话 5 分钟、不可续期。 - 两者共用 `expires_at`…
+  3. rrf=0.03150 dense#3 bm25#4 · app/session.py · """登录会话的判定实现。 本模块只负责"令牌是否仍然有效"的判断，不负责签发和存储。 """ SESSION_TTL_SECO…
+  4. rrf=0.03150 dense#4 bm25#3 · docs/session-rules.md · # 登录会话有效期规则 适用服务：login_demo 登录服务。
+  5. rrf=0.01613 dense#2 bm25#None · docs/payment-session.md · ## 有效期长度 - 支付会话有效期为 5 分钟。 - 超时后订单进入 `PAY_TIMEOUT` 状态，需要用户重新下单。
+[RRF] k=60 · score = sum(1 / (60 + rank)) over vector and BM25 lists
+[EVIDENCE] 将 RRF 前 5 条证据交给真实模型 deepseek-flash ...
+[MODEL] deepseek-flash · latency=1.403s · tokens prompt=826 completion=68 total=894
+[ANSWER]
+  login_demo 登录会话有效期为 30 分钟，从签发时刻起算，到期即失效 [E1][E3][E4]。空闲不自动续期，需用户请求触发刷新 [E1]。注意区分：支付会话为 5 分钟且不可续期 [E2][E5]。
+[CITED SOURCES]
+  [E1] docs/session-rules.md · ## 有效期长度  - 管理后台的登录会话有效期为 30 分钟。 - 计时方式：从签发时刻开始计算，30 分钟后到期。 - 空闲会话不自动续期，必须由用户请求触发刷新。
+  [E2] docs/payment-session.md · ## 与登录会话的区别  - 登录会话 30 分钟、可续期；支付会话 5 分钟、不可续期。 - 两者共用 `expires_at` 字段名，排查问题时先确认是哪个服务的会话。
+  [E3] app/session.py · """登录会话的判定实现。  本模块只负责"令牌是否仍然有效"的判断，不负责签发和存储。 """  SESSION_TTL_SECONDS = 30 * 60  # 登录会话有效期，单位秒   def is_session_valid(no
+  [E4] docs/session-rules.md · # 登录会话有效期规则  适用服务：login_demo 登录服务。
+  [E5] docs/payment-session.md · ## 有效期长度  - 支付会话有效期为 5 分钟。 - 超时后订单进入 `PAY_TIMEOUT` 状态，需要用户重新下单。
+[VALIDATED] {'answer_is_nonempty': True, 'citations_present': True, 'all_citation_ids_valid': True, 'cites_session_rules_or_code': True, 'contains_expected_minutes': True}
+
+[PHASE 3] 资料改为 20 分钟 → 重建两路索引 → 重新查询 · 2026-12-29T05:24:24+00:00
+[EDIT] 作业资料副本已修改为 20 分钟（6 个文件）
+  - app/session.py: '30 * 60' ×1
+  - docs/faq.md: '30 分钟' ×1, updated date ×1
+  - docs/payment-session.md: '30 分钟' ×1, updated date ×1
+  - docs/session-rules.md: '管理后台的登录会话有效期为 30 分钟' ×1, '30 分钟' ×2, updated date ×1
+  - docs/testing-guide.md: '30 分钟' ×1, updated date ×1
+  - tables/session-matrix.csv: '30 分钟' ×1
+[CHECK FILES] 当前资料中残留的 30 分钟表述：0
+[REBUILD] 同步重建向量索引与 BM25 索引（旧目录移除后重建） ...
+[REINDEX] nodes 27 -> 27 · removed=11 · added=11
+[REINDEX] removed node sources=['app/session.py', 'docs/faq.md', 'docs/payment-session.md', 'docs/session-rules.md', 'docs/testing-guide.md', 'tables/session-matrix.csv']
+[CHECK OLD NODES] old 30-minute chunks still present: 0 · unchanged node ids retained: 16
+[CHECK NODES] stale 30-minute patterns in current nodes: 0
+[HYBRID AFTER UPDATE] top-5
+  1. rrf=0.03252 dense#1 bm25#2 · docs/session-rules.md · ## 有效期长度 - 管理后台的登录会话有效期为 20 分钟。 - 计时方式：从签发时刻开始计算，20 分钟后到期。 - 空闲会…
+  2. rrf=0.03178 dense#5 bm25#1 · docs/payment-session.md · ## 与登录会话的区别 - 登录会话 20 分钟、可续期；支付会话 5 分钟、不可续期。 - 两者共用 `expires_at`…
+  3. rrf=0.03150 dense#3 bm25#4 · app/session.py · """登录会话的判定实现。 本模块只负责"令牌是否仍然有效"的判断，不负责签发和存储。 """ SESSION_TTL_SECO…
+  4. rrf=0.03150 dense#4 bm25#3 · docs/session-rules.md · # 登录会话有效期规则 适用服务：login_demo 登录服务。
+  5. rrf=0.01613 dense#2 bm25#None · docs/payment-session.md · ## 有效期长度 - 支付会话有效期为 5 分钟。 - 超时后订单进入 `PAY_TIMEOUT` 状态，需要用户重新下单。
+[EVIDENCE] 将更新后的 RRF 前 5 条证据交给真实模型 ...
+[MODEL] deepseek-flash · latency=0.807s · tokens prompt=831 completion=70 total=901
+[ANSWER]
+  login_demo 登录会话有效期为 20 分钟，从签发时刻起算，到期即失效 [E1][E3][E4]。空闲不自动续期，需用户请求触发刷新 [E1]。注意：支付会话为 5 分钟、不可续期，勿混淆 [E2][E5]。
+[CITED SOURCES]
+  [E1] docs/session-rules.md · ## 有效期长度  - 管理后台的登录会话有效期为 20 分钟。 - 计时方式：从签发时刻开始计算，20 分钟后到期。 - 空闲会话不自动续期，必须由用户请求触发刷新。
+  [E2] docs/payment-session.md · ## 与登录会话的区别  - 登录会话 20 分钟、可续期；支付会话 5 分钟、不可续期。 - 两者共用 `expires_at` 字段名，排查问题时先确认是哪个服务的会话。
+  [E3] app/session.py · """登录会话的判定实现。  本模块只负责"令牌是否仍然有效"的判断，不负责签发和存储。 """  SESSION_TTL_SECONDS = 20 * 60  # 登录会话有效期，单位秒   def is_session_valid(no
+  [E4] docs/session-rules.md · # 登录会话有效期规则  适用服务：login_demo 登录服务。
+  [E5] docs/payment-session.md · ## 有效期长度  - 支付会话有效期为 5 分钟。 - 超时后订单进入 `PAY_TIMEOUT` 状态，需要用户重新下单。
+[VALIDATED] {'answer_is_nonempty': True, 'citations_present': True, 'all_citation_ids_valid': True, 'cites_session_rules_or_code': True, 'contains_expected_minutes': True, 'does_not_use_old_minutes': True}
+[UPDATE DONE] 当前检索只使用 20 分钟版本的新分块。

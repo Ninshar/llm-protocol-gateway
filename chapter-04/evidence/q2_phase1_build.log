@@ -1,0 +1,21 @@
+[PHASE 1] 建立索引并保存 · 2026-12-29T05:24:02+00:00
+[READ] Python + LlamaIndex Document 读取资料目录：C:\Users\linxia\Documents\dsh\llm-protocol-gateway\chapter-04\rag_lab\corpus
+[EMBEDDING] 真实预训练模型 BAAI/bge-small-zh-v1.5（CPU）
+[CORPUS] 8 个资料文件 -> 27 个节点（同一批节点供两路索引使用）
+[SPLITTER] SentenceSplitter · chunk_size=220 · overlap=32
+[EMBEDDING] model=BAAI/bge-small-zh-v1.5 · dimension=512
+[SAVE] vector index -> C:\Users\linxia\Documents\dsh\llm-protocol-gateway\chapter-04\rag_storage\vector
+       files=default__vector_store.json, docstore.json, graph_store.json, image__vector_store.json, index_store.json, manifest.json
+[SAVE] BM25 nodes -> C:\Users\linxia\Documents\dsh\llm-protocol-gateway\chapter-04\rag_storage\bm25\nodes.json · manifest -> C:\Users\linxia\Documents\dsh\llm-protocol-gateway\chapter-04\rag_storage\bm25\manifest.json
+[BM25] tokenizer=ASCII words + CJK character bigrams · nodes=27
+[RELOAD] 从磁盘重新加载两路索引 ...
+[RELOAD OK] nodes=27 · dimension=512
+[SAMPLE CHUNK]
+  node_id=0fad5a634585978563843e24
+  source=docs/session-rules.md · title=登录会话有效期规则 · chars=84
+  | ## 有效期长度
+  | 
+  | - 管理后台的登录会话有效期为 30 分钟。
+  | - 计时方式：从签发时刻开始计算，30 分钟后到期。
+  | - 空闲会话不自动续期，必须由用户请求触发刷新。
+[BUILD DONE] 两路索引已持久化，后续查询均从磁盘加载。

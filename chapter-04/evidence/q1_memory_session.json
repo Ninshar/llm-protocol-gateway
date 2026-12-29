@@ -1,0 +1,134 @@
+{
+  "generated_at": "2026-12-29T05:27:11+00:00",
+  "db_path": "C:\\Users\\linxia\\Documents\\dsh\\llm-protocol-gateway\\chapter-04\\.agent-memory\\project-memory.sqlite3",
+  "project": "C:\\Users\\linxia\\Documents\\dsh\\llm-protocol-gateway\\chapter-04\\login_demo",
+  "processes_are_separate": true,
+  "final_record": {
+    "id": 1,
+    "project": "C:\\Users\\linxia\\Documents\\dsh\\llm-protocol-gateway\\chapter-04\\login_demo",
+    "kind": "testing",
+    "key": "session_test_entry",
+    "value": {
+      "last_run": {
+        "exit_code": 0,
+        "passed": 5,
+        "ran_at": "2026-12-29T05:27:11+00:00",
+        "summary": "5 passed"
+      },
+      "migrated_from": "tests/test_session.py",
+      "notes": "测试已迁移到 tests/auth/，测试说明与长期记忆按实际运行结果同步更新。",
+      "run_command": "py -m pytest tests/auth/test_session.py -q",
+      "test_file_exists": true,
+      "test_path": "tests/auth/test_session.py",
+      "title": "登录会话测试入口"
+    },
+    "sources": [
+      {
+        "file": "docs/testing.md",
+        "locator": "## 测试入口",
+        "excerpt": "运行命令：`py -m pytest tests/auth/test_session.py -q`",
+        "sha256": "c596537d5fec153b3f18707cbee6344dd49ed3d22537b9fad848a1c64036e88e"
+      },
+      {
+        "file": "tests/auth/test_session.py",
+        "locator": "登录会话回归用例",
+        "excerpt": "test_issue_and_parse_token_roundtrip, test_parse_rejects_missing_prefix_and_malformed_body, test_login_returns_token_and_public_user, test_login_rejects_unknown_user_and_wrong_password, test_auth_middleware_accepts_valid_token_and_rejects_bad_headers",
+        "sha256": "47a84a7488497ca340acb043ecefcd0ae9d24d03bce8c5e331de5dc1fa7e4f0f"
+      }
+    ],
+    "revision": 2,
+    "created_at": "2026-12-29T05:27:08+00:00",
+    "updated_at": "2026-12-29T05:27:11+00:00"
+  },
+  "history": [
+    {
+      "revision": 1,
+      "action": "write",
+      "snapshot": {
+        "kind": "testing",
+        "sources": [
+          {
+            "excerpt": "运行命令：`py -m pytest tests/test_session.py -q`",
+            "file": "docs/testing.md",
+            "locator": "## 测试入口",
+            "sha256": "2ed649a957b26792f1bf46356449a8fc5984070b61b5e8a2b2ad47d2f71200f4"
+          },
+          {
+            "excerpt": "test_issue_and_parse_token_roundtrip, test_parse_rejects_missing_prefix_and_malformed_body, test_login_returns_token_and_public_user, test_login_rejects_unknown_user_and_wrong_password, test_auth_middleware_accepts_valid_token_and_rejects_bad_headers",
+            "file": "tests/test_session.py",
+            "locator": "登录会话回归用例",
+            "sha256": "47a84a7488497ca340acb043ecefcd0ae9d24d03bce8c5e331de5dc1fa7e4f0f"
+          }
+        ],
+        "value": {
+          "last_run": {
+            "exit_code": 0,
+            "passed": 5,
+            "ran_at": "2026-12-29T05:27:08+00:00",
+            "summary": "5 passed"
+          },
+          "notes": "测试由 pytest 驱动，经 Node 调用编译后的会话模块；测试说明与测试文件一并记录为来源。",
+          "run_command": "py -m pytest tests/test_session.py -q",
+          "test_file_exists": true,
+          "test_path": "tests/test_session.py",
+          "title": "登录会话测试入口"
+        }
+      },
+      "reason": "initial write",
+      "recorded_at": "2026-12-29T05:27:08+00:00"
+    },
+    {
+      "revision": 2,
+      "action": "update",
+      "snapshot": {
+        "kind": "testing",
+        "sources": [
+          {
+            "excerpt": "运行命令：`py -m pytest tests/auth/test_session.py -q`",
+            "file": "docs/testing.md",
+            "locator": "## 测试入口",
+            "sha256": "c596537d5fec153b3f18707cbee6344dd49ed3d22537b9fad848a1c64036e88e"
+          },
+          {
+            "excerpt": "test_issue_and_parse_token_roundtrip, test_parse_rejects_missing_prefix_and_malformed_body, test_login_returns_token_and_public_user, test_login_rejects_unknown_user_and_wrong_password, test_auth_middleware_accepts_valid_token_and_rejects_bad_headers",
+            "file": "tests/auth/test_session.py",
+            "locator": "登录会话回归用例",
+            "sha256": "47a84a7488497ca340acb043ecefcd0ae9d24d03bce8c5e331de5dc1fa7e4f0f"
+          }
+        ],
+        "value": {
+          "last_run": {
+            "exit_code": 0,
+            "passed": 5,
+            "ran_at": "2026-12-29T05:27:11+00:00",
+            "summary": "5 passed"
+          },
+          "migrated_from": "tests/test_session.py",
+          "notes": "测试已迁移到 tests/auth/，测试说明与长期记忆按实际运行结果同步更新。",
+          "run_command": "py -m pytest tests/auth/test_session.py -q",
+          "test_file_exists": true,
+          "test_path": "tests/auth/test_session.py",
+          "title": "登录会话测试入口"
+        }
+      },
+      "reason": "session test moved to tests/auth/test_session.py; docs and test command updated",
+      "recorded_at": "2026-12-29T05:27:11+00:00"
+    }
+  ],
+  "initial_test_file_remains": false,
+  "final_test_file_exists": true,
+  "phases": [
+    {
+      "phase": "init",
+      "log": "q1_phase1_write.log"
+    },
+    {
+      "phase": "fresh",
+      "log": "q1_phase2_fresh.log"
+    },
+    {
+      "phase": "migrate",
+      "log": "q1_phase3_update.log"
+    }
+  ]
+}
